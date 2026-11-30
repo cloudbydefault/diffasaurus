@@ -80,9 +80,9 @@ For useful long-term history, schedule recurring collection rather than relying
 on one-off exports alone. See [Collection architecture](docs/collection-architecture.md)
 and [Azure Automation collectors](collectors/azure-automation/README.md).
 
-![Recent Changes (synthetic demo)](docs/diffasaurus-recent-changes.png)
-
-*Screenshots use the fictional [`demo/portfolio-snapshots`](demo/portfolio-snapshots) dataset only.*
+*Application screenshots below use the fictional
+[`demo/portfolio-snapshots`](demo/portfolio-snapshots) dataset only (local
+report source, no tenant connection).*
 
 ### At a glance
 
@@ -115,6 +115,8 @@ and [Azure Automation collectors](collectors/azure-automation/README.md).
 
 **Recent Changes** — Movement across supported families for 24 hours through 30 days; summary cards and per-family detail, with links into Compare.
 
+![Recent Changes (synthetic demo)](docs/diffasaurus-recent-changes.png)
+
 **Entity History** — Search users, devices, or shared mailboxes by any name
 token—not only the start of the display name. UPNs, SMTP addresses, device
 names, serial numbers, and historical aliases remain searchable; multiple tokens
@@ -127,6 +129,8 @@ snapshots and open **View at date** for Point-in-Time.
 **Dig site** — Chart supported metrics per report family; optional week/month aggregation and schema-change markers.
 
 **Compare snapshots** — Added, removed, changed, and stable rows between two dated exports, with CSV export.
+
+![Compare snapshots (synthetic demo)](docs/diffasaurus-compare-snapshots.png)
 
 **Snapshot explorer** — Open any snapshot as a sortable, searchable table with
 multi-column filters; large files load in the background. **Export view** and
