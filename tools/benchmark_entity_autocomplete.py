@@ -42,7 +42,7 @@ def main() -> None:
         ("user", "j"),
         ("user", "jo"),
         ("user", "jon"),
-        ("user", "jonathan"),
+        ("user", "alpha"),
         ("device", "surf"),
         ("device", "sn-"),
         ("shared_mailbox", "fin"),

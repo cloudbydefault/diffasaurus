@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "A slightly prehistoric Microsoft 365 tenant history explorer powered by CSV snapshots."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 dependencies = [
     "PyQt6==6.11.0",
 ]
