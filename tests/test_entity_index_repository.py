@@ -32,13 +32,13 @@ class EntityIndexRepositoryTests(unittest.TestCase):
                 },
                 {
                     "Id": "guid-user-beta",
-                    "UPN": "adm_adnet@example.com",
-                    "DisplayName": "ADM ADNET",
+                    "UPN": "adm.ops.bot@example.com",
+                    "DisplayName": "Demo Ops Admin",
                 },
                 {
-                    "Id": "guid-axel",
-                    "UPN": "adm_axel@example.com",
-                    "DisplayName": "ADM AXEL",
+                    "Id": "guid-user-gamma-admin",
+                    "UPN": "adm.backup.bot@example.com",
+                    "DisplayName": "Demo Backup Admin",
                 },
             ],
         )

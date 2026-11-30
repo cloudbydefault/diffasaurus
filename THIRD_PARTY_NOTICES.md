@@ -8,7 +8,8 @@ exact versions in the environment used to build a given installer** (pins in
 
 - **Copyright:** Copyright (C) 2025–2026 cloudbydefault
 - **License:** [GNU General Public License v3.0 only](LICENSE) (SPDX: `GPL-3.0-only`)
-- **Source:** <https://github.com/cloudbydefault/diffasaurus> (corresponding source for a tagged release is the Git commit for that tag)
+- **Source:** <https://github.com/cloudbydefault/diffasaurus> (see **GPLv3 §6** below for
+  what “corresponding source” requires when distributing binaries)
 
 ## Runtime dependencies (frozen application)
 
@@ -18,16 +19,27 @@ exact versions in the environment used to build a given installer** (pins in
 - **Version:** 3.11 or newer (match the interpreter used at build time)
 - **License:** [Python Software Foundation License](https://docs.python.org/3/license.html)
 
-### PyQt6 and Qt
+### PyQt6, Qt bindings, and Qt libraries
 
-- **Components:** `PyQt6`, `PyQt6-Qt6`, `PyQt6-sip`
-- **Pinned in repo:** PyQt6 **6.11.0** (`requirements.txt`)
-- **Copyright:** Riverbank Computing Ltd. and The Qt Company Ltd.
-- **License:** **GNU General Public License v3.0 only** for PyQt6 and the linked Qt libraries in default wheels (see Riverbank [PyQt license](https://www.riverbankcomputing.com/static/Docs/PyQt6/introduction.html#license))
-- **Source:** PyPI distributions and Qt sources per Riverbank/Qt source-offer requirements for GPL distribution
+Riverbank ships PyQt6 as separate PyPI packages. **Do not assume one license covers
+all three:**
 
-PyQt6 is the reason prebuilt Diffasaurus binaries are treated as **GPL-3.0-only**
-combined works unless a separate commercial PyQt license is held.
+| Package | Role | License (default wheels) |
+|---------|------|---------------------------|
+| **`PyQt6`** | Python bindings to Qt | **GPL-3.0-only** (Riverbank) |
+| **`PyQt6-sip`** | SIP module used by PyQt6 | **GPL-3.0-only** (Riverbank) |
+| **`PyQt6-Qt6`** | Prebuilt **Qt 6** libraries and plugins | **LGPL-3.0** (The Qt Company) |
+
+- **Pinned in repo:** PyQt6 **6.11.0** (`requirements.txt`); resolving that pin
+  typically pulls matching **`PyQt6-Qt6`** and **`PyQt6-sip`** versions from PyPI.
+- **Copyright:** Riverbank Computing Ltd. (`PyQt6`, `PyQt6-sip`); The Qt Company Ltd.
+  (`PyQt6-Qt6` / Qt).
+- **Upstream:** Riverbank [PyQt6 license](https://www.riverbankcomputing.com/static/Docs/PyQt6/introduction.html#license); Qt [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html) and Qt [source offerings](https://www.qt.io/download-open-source).
+
+Because Diffasaurus links against **GPL-3.0-only PyQt6**, prebuilt Diffasaurus
+binaries are distributed as **GPL-3.0-only** combined works (unless you hold a
+separate commercial PyQt license). LGPL Qt components remain subject to their own
+license terms (including source-provision requirements for Qt when applicable).
 
 ## macOS-only bundled components
 
@@ -67,32 +79,41 @@ Microsoft, Entra, Intune, Exchange, Microsoft 365, and related names are
 trademarks of Microsoft Corporation. Diffasaurus is not affiliated with or
 endorsed by Microsoft.
 
-## Existing downloadable preview releases (minimum compliance steps)
+## Existing downloadable preview releases (six artifacts)
 
-Preview **0.2.0-preview.1** through **0.2.0-preview.5** DMG/ZIP assets on GitHub
-were published **before** this repository carried `LICENSE` and this notice file.
-**Do not re-upload or alter those binaries** as part of portfolio preparation unless
-you deliberately choose a new release build.
+These **GitHub Releases** shipped installer binaries **before** `LICENSE` and this
+file were in the repository. **Do not replace existing DMG/ZIP uploads** unless you
+deliberately publish a new build.
 
-**Minimum steps without replacing artifacts:**
+| Tag | Role |
+|-----|------|
+| `v0.1.0-preview.1` | macOS preview |
+| `v0.2.0-preview.1` … `v0.2.0-preview.5` | 0.2.0 preview series |
 
-1. Merge **`LICENSE`** and **`THIRD_PARTY_NOTICES.md`** to the default branch and
-   tag future work from that commit.
-2. Edit each **GitHub Release description** (metadata only) to state:
-   - Software is offered under **GPL-3.0-only** as of commit/date X.
-   - **Corresponding source** for tag `v…` is the Git tree at that tag on GitHub.
-   - **Third-party** components include PyQt6 (GPL-3.0-only), PyInstaller-produced
-     bundles, and on macOS Sparkle 2.9.6 (MIT); see `THIRD_PARTY_NOTICES.md` on
-     `main`.
-3. **Next** installer build (when you choose to cut one): copy `LICENSE` and
-   `THIRD_PARTY_NOTICES.md` into the app bundle / ZIP root and mention licenses in
-   release notes.
-4. **Redistributors** of existing preview binaries should treat downloads as
-   GPL-covered combined works with PyQt6 once project license files are public;
-   source is satisfied by the public GitHub repository for the matching tag where
-   available, or the written source offer in GPLv3 section 6 if you add one in
-   release notes.
+### GPLv3 §6(d) for online binaries
 
-**Unresolved without a new release:** Preview DMGs/ZIPs still lack embedded
-`LICENSE` / third-party files inside the archive; metadata and repository publication
-are the practical remedy until the next build.
+When object code is offered for download from a network server (GitHub Releases),
+**§6(d)** requires **equivalent access** to the **complete corresponding source**
+(see GPLv3 for the full definition—not only an application tarball missing build
+instructions, vendored components, or exact dependency versions).
+
+A public Git branch or tag is **helpful** but **does not by itself guarantee**
+complete corresponding source (for example: Sparkle is fetched at build time from
+`packaging/macos/sparkle.pin.json`; PyInstaller bundles depend on the exact build
+environment). **Release-description text alone does not establish compliance.**
+
+**Minimum engineering measures (without replacing existing installers):**
+
+1. Publish **`LICENSE`** and **`THIRD_PARTY_NOTICES.md`** on the default branch.
+2. For **each tag above**, attach a **dedicated source artifact** on the GitHub
+   Release (for example `diffasaurus-<tag>-corresponding-source.tar.gz`) built from
+   that tag’s commit, plus a short **REBUILD** note listing: Python version,
+   `pip install -r requirements.txt -r requirements-build.txt`, Sparkle fetch script,
+   and PyInstaller entrypoints used for that preview. State next to the binary
+   download where to obtain that artifact (**§6(d)**).
+3. **Next** installer build: embed `LICENSE` and `THIRD_PARTY_NOTICES.md` in the
+   archive and repeat step 2 for the new tag.
+
+**Still unresolved until steps 2–3:** Existing preview binaries lack in-archive
+license/notices and were not accompanied by a published corresponding-source
+artifact at ship time.

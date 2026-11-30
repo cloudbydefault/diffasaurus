@@ -16,6 +16,8 @@ GPL terms.
 | Component | Pin / reference | License |
 |-----------|-----------------|---------|
 | PyQt6 | 6.11.0 (`requirements.txt`) | GPL-3.0-only |
+| PyQt6-sip | (transitive with PyQt6 pin) | GPL-3.0-only |
+| PyQt6-Qt6 / Qt | (transitive with PyQt6 pin) | LGPL-3.0 |
 | Python | ≥3.11 (`pyproject.toml`) | PSF License |
 | PyInstaller | 6.20.0 (`requirements-build.txt`) | GPL-2.0-or-later (+ bootloader exception) |
 | Sparkle (macOS) | 2.9.6 (`packaging/macos/sparkle.pin.json`) | MIT |
@@ -33,11 +35,15 @@ align `THIRD_PARTY_NOTICES.md` if versions differ from pins.
 
 ## Existing preview binaries on GitHub Releases
 
-Preview **1–5** artifacts were built without in-archive license files. **Do not
-modify those uploads** unless you publish a new build. Minimum measures are
-documented under **“Existing downloadable preview releases”** in
-[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) (release description links,
-public source on GitHub, embed notices in the **next** installer).
+Six preview releases (`v0.1.0-preview.1`, `v0.2.0-preview.1`–`.5`) shipped without
+in-archive license files or published corresponding-source artifacts. **Do not
+replace those binaries** unless you publish a new build.
+
+For downloads offered online, **GPLv3 §6(d)** requires **equivalent access** to
+**complete corresponding source** alongside (or with clear directions from) the
+binary—not merely a public Git URL or `git archive` if that omit build-time steps,
+vendored fetches, or reproducibility notes. See **Existing downloadable preview
+releases** in [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
 
 ## References
 

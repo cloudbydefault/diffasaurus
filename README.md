@@ -265,14 +265,14 @@ Diffasaurus is **free software** under the [GNU General Public License v3.0
 only](LICENSE) (SPDX: `GPL-3.0-only`). Copyright (C) 2025–2026 cloudbydefault.
 
 Prebuilt **macOS DMG** and **Windows ZIP** previews are combined works that
-include **PyQt6** (GPL-3.0-only) and other components listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Corresponding source for a
-tagged release is the matching commit in this repository.
+include **PyQt6** (GPL-3.0-only; **Qt** libraries in `PyQt6-Qt6` under LGPL-3.0)
+and other components in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Preview **0.2.0-preview.1–5** release files on GitHub were published before
-in-repository license files existed; see **Existing downloadable preview
-releases** in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for metadata and
-next-build steps without replacing those artifacts.
+When binaries are downloaded from GitHub Releases, **GPLv3 §6(d)** requires
+**equivalent access** to **complete corresponding source** (not only a public Git
+tree if build inputs are incomplete). Six preview releases were published before
+in-repository license files existed; see **Existing downloadable preview releases**
+in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Test
 

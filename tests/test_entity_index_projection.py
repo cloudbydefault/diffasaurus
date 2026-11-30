@@ -42,8 +42,8 @@ def _write_two_user_fixture(root: Path) -> None:
             },
             {
                 "Id": "guid-user-beta",
-                "UPN": "adm_adnet@example.com",
-                "DisplayName": "ADM ADNET",
+                "UPN": "adm.ops.bot@example.com",
+                "DisplayName": "Demo Ops Admin",
             },
         ],
     )
@@ -210,8 +210,8 @@ class EntityIndexProjectionTests(unittest.TestCase):
                 connection, _entity_id(connection, source_id, "guid-user-beta")
             )
             self.assertIn("alpha.smith@example.com", alpha_aliases)
-            self.assertNotIn("adm_adnet@example.com", alpha_aliases)
-            self.assertIn("adm_adnet@example.com", beta_aliases)
+            self.assertNotIn("adm.ops.bot@example.com", alpha_aliases)
+            self.assertIn("adm.ops.bot@example.com", beta_aliases)
             self.assertNotIn("alpha.smith@example.com", beta_aliases)
             self.assertEqual(alias_projection_version(connection), ALIAS_PROJECTION_VERSION)
             self.assertEqual(search_projection_version(connection), SEARCH_PROJECTION_VERSION)
