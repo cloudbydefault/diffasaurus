@@ -27,13 +27,14 @@ all three:**
 | Package | Role | License (default wheels) |
 |---------|------|---------------------------|
 | **`PyQt6`** | Python bindings to Qt | **GPL-3.0-only** (Riverbank) |
-| **`PyQt6-sip`** | SIP module used by PyQt6 | **GPL-3.0-only** (Riverbank) |
+| **`PyQt6-sip`** | SIP module used by PyQt6 | **BSD-2-Clause** ([Python-SIP](https://github.com/Python-SIP/sip); PyPI `License` field) |
 | **`PyQt6-Qt6`** | Prebuilt **Qt 6** libraries and plugins | **LGPL-3.0** (The Qt Company) |
 
-- **Pinned in repo:** PyQt6 **6.11.0** (`requirements.txt`); resolving that pin
-  typically pulls matching **`PyQt6-Qt6`** and **`PyQt6-sip`** versions from PyPI.
-- **Copyright:** Riverbank Computing Ltd. (`PyQt6`, `PyQt6-sip`); The Qt Company Ltd.
-  (`PyQt6-Qt6` / Qt).
+- **Pinned in repo:** PyQt6 **6.11.0** (`requirements.txt`; requires `PyQt6-sip>=13.8,<14`
+  and `PyQt6-Qt6>=6.11.0,<6.12.0` per PyPI). A typical resolve installs for example
+  **`PyQt6-sip` 13.11.0** (`pip show PyQt6-sip` → **BSD-2-Clause**).
+- **Copyright:** Riverbank Computing Ltd. (`PyQt6`); Python-SIP / Phil Thompson
+  (`PyQt6-sip`); The Qt Company Ltd. (`PyQt6-Qt6` / Qt).
 - **Upstream:** Riverbank [PyQt6 license](https://www.riverbankcomputing.com/static/Docs/PyQt6/introduction.html#license); Qt [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html) and Qt [source offerings](https://www.qt.io/download-open-source).
 
 Because Diffasaurus links against **GPL-3.0-only PyQt6**, prebuilt Diffasaurus
@@ -79,7 +80,7 @@ Microsoft, Entra, Intune, Exchange, Microsoft 365, and related names are
 trademarks of Microsoft Corporation. Diffasaurus is not affiliated with or
 endorsed by Microsoft.
 
-## Existing downloadable preview releases (six artifacts)
+## Existing downloadable preview releases (six preview releases)
 
 These **GitHub Releases** shipped installer binaries **before** `LICENSE` and this
 file were in the repository. **Do not replace existing DMG/ZIP uploads** unless you

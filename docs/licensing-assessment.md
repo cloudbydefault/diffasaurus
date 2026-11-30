@@ -16,7 +16,7 @@ GPL terms.
 | Component | Pin / reference | License |
 |-----------|-----------------|---------|
 | PyQt6 | 6.11.0 (`requirements.txt`) | GPL-3.0-only |
-| PyQt6-sip | (transitive with PyQt6 pin) | GPL-3.0-only |
+| PyQt6-sip | `>=13.8,<14` with PyQt6 6.11.0 (e.g. 13.11.0) | BSD-2-Clause (PyPI / `pip show`) |
 | PyQt6-Qt6 / Qt | (transitive with PyQt6 pin) | LGPL-3.0 |
 | Python | ≥3.11 (`pyproject.toml`) | PSF License |
 | PyInstaller | 6.20.0 (`requirements-build.txt`) | GPL-2.0-or-later (+ bootloader exception) |
