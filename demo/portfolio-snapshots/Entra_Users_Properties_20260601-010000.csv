@@ -1,0 +1,3 @@
+﻿Id,UPN,DisplayName,Department,JobTitle,Mail
+demo-user-alpha,alpha.smith@example.com,Alpha Smith,Finance,Analyst,alpha.smith@example.com
+demo-user-beta,beta.jones@example.com,Beta Jones,Engineering,Engineer,beta.jones@example.com

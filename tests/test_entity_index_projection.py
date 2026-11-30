@@ -36,12 +36,12 @@ def _write_two_user_fixture(root: Path) -> None:
         root / "Entra_Users_Properties_20260701-010000.csv",
         [
             {
-                "Id": "guid-duthil",
-                "UPN": "jonathan.duthil@example.com",
-                "DisplayName": "Jonathan Duthil",
+                "Id": "guid-user-alpha",
+                "UPN": "alpha.smith@example.com",
+                "DisplayName": "Alpha Smith",
             },
             {
-                "Id": "guid-adnet",
+                "Id": "guid-user-beta",
                 "UPN": "adm_adnet@example.com",
                 "DisplayName": "ADM ADNET",
             },
@@ -203,27 +203,27 @@ class EntityIndexProjectionTests(unittest.TestCase):
             self.assertGreater(result.reused, 0)
 
             connection = open_connection(db_path, readonly=True)
-            duthil_aliases = _aliases_for_entity(
-                connection, _entity_id(connection, source_id, "guid-duthil")
+            alpha_aliases = _aliases_for_entity(
+                connection, _entity_id(connection, source_id, "guid-user-alpha")
             )
-            adnet_aliases = _aliases_for_entity(
-                connection, _entity_id(connection, source_id, "guid-adnet")
+            beta_aliases = _aliases_for_entity(
+                connection, _entity_id(connection, source_id, "guid-user-beta")
             )
-            self.assertIn("jonathan.duthil@example.com", duthil_aliases)
-            self.assertNotIn("adm_adnet@example.com", duthil_aliases)
-            self.assertIn("adm_adnet@example.com", adnet_aliases)
-            self.assertNotIn("jonathan.duthil@example.com", adnet_aliases)
+            self.assertIn("alpha.smith@example.com", alpha_aliases)
+            self.assertNotIn("adm_adnet@example.com", alpha_aliases)
+            self.assertIn("adm_adnet@example.com", beta_aliases)
+            self.assertNotIn("alpha.smith@example.com", beta_aliases)
             self.assertEqual(alias_projection_version(connection), ALIAS_PROJECTION_VERSION)
             self.assertEqual(search_projection_version(connection), SEARCH_PROJECTION_VERSION)
             connection.close()
 
             repo = EntityIndexRepository.open(root, db_path=db_path)
             assert repo is not None
-            search = repo.search("duthil", "user")
+            search = repo.search("smith", "user")
             self.assertEqual(len(search.matches), 1)
-            self.assertEqual(search.matches[0].key.primary_id, "guid-duthil")
-            exact = repo.search("jonathan.duthil@example.com", "user")
-            self.assertEqual(exact.matches[0].key, CanonicalEntityKey("user", "guid-duthil"))
+            self.assertEqual(search.matches[0].key.primary_id, "guid-user-alpha")
+            exact = repo.search("alpha.smith@example.com", "user")
+            self.assertEqual(exact.matches[0].key, CanonicalEntityKey("user", "guid-user-alpha"))
             repo.close()
 
     def test_repair_twice_is_no_op(self):
@@ -345,13 +345,13 @@ class EntityIndexProjectionTests(unittest.TestCase):
                     key=CanonicalEntityKey("user", primary_id),
                     display_name=primary_id,
                 )
-                for primary_id in ("guid-duthil", "guid-adnet")
+                for primary_id in ("guid-user-alpha", "guid-user-beta")
             )
             repo._search_cache.set(
-                f"{generation_before}:user:duthil:50",
+                f"{generation_before}:user:smith:50",
                 SearchResult(wrong_matches, True),
             )
-            self.assertEqual(len(repo.search("duthil", "user").matches), 2)
+            self.assertEqual(len(repo.search("smith", "user").matches), 2)
 
             stats = ensure_search_projections(root, db_path=db_path)
             self.assertIsNotNone(stats)
@@ -359,7 +359,7 @@ class EntityIndexProjectionTests(unittest.TestCase):
             generation_after = repo.generation
             self.assertNotEqual(generation_before, generation_after)
 
-            repaired = repo.search("duthil", "user")
+            repaired = repo.search("smith", "user")
             self.assertEqual(len(repaired.matches), 1)
             repo.close()
 

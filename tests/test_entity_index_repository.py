@@ -26,12 +26,12 @@ class EntityIndexRepositoryTests(unittest.TestCase):
             root / "Entra_Users_Properties_20260701-010000.csv",
             [
                 {
-                    "Id": "guid-duthil",
-                    "UPN": "jonathan.duthil@example.com",
-                    "DisplayName": "Jonathan Duthil",
+                    "Id": "guid-user-alpha",
+                    "UPN": "alpha.smith@example.com",
+                    "DisplayName": "Alpha Smith",
                 },
                 {
-                    "Id": "guid-adnet",
+                    "Id": "guid-user-beta",
                     "UPN": "adm_adnet@example.com",
                     "DisplayName": "ADM ADNET",
                 },
@@ -101,14 +101,14 @@ class EntityIndexRepositoryTests(unittest.TestCase):
             self.assertTrue(capabilities.prefix_autocomplete)
             repo.close()
 
-    def test_search_duthil_excludes_unrelated_adm_users(self):
+    def test_search_smith_excludes_unrelated_adm_users(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self._write_search_fixture(root)
             repo = self._build(root)
-            result = repo.search("duthil", "user")
+            result = repo.search("smith", "user")
             self.assertEqual(len(result.matches), 1)
-            self.assertEqual(result.matches[0].key.primary_id, "guid-duthil")
+            self.assertEqual(result.matches[0].key.primary_id, "guid-user-alpha")
             for record in result.matches:
                 haystack = " ".join(
                     [
@@ -117,7 +117,7 @@ class EntityIndexRepositoryTests(unittest.TestCase):
                         *(alias.value for alias in record.aliases),
                     ]
                 ).casefold()
-                self.assertIn("duthil", haystack)
+                self.assertIn("smith", haystack)
             repo.close()
 
     def test_exact_upn_is_first_and_case_insensitive(self):
@@ -125,9 +125,9 @@ class EntityIndexRepositoryTests(unittest.TestCase):
             root = Path(directory)
             self._write_search_fixture(root)
             repo = self._build(root)
-            result = repo.search("Jonathan.Duthil@Example.com", "user")
+            result = repo.search("Alpha.Smith@Example.com", "user")
             self.assertGreaterEqual(len(result.matches), 1)
-            self.assertEqual(result.matches[0].key.primary_id, "guid-duthil")
+            self.assertEqual(result.matches[0].key.primary_id, "guid-user-alpha")
             repo.close()
 
     def test_partial_upn_prefix_matches(self):
@@ -135,9 +135,9 @@ class EntityIndexRepositoryTests(unittest.TestCase):
             root = Path(directory)
             self._write_search_fixture(root)
             repo = self._build(root)
-            result = repo.search("jonathan.duth", "user")
+            result = repo.search("alpha.smi", "user")
             self.assertEqual(len(result.matches), 1)
-            self.assertEqual(result.matches[0].key.primary_id, "guid-duthil")
+            self.assertEqual(result.matches[0].key.primary_id, "guid-user-alpha")
             repo.close()
 
     def test_unknown_query_returns_zero_results(self):
@@ -154,9 +154,9 @@ class EntityIndexRepositoryTests(unittest.TestCase):
             root = Path(directory)
             self._write_search_fixture(root)
             repo = self._build(root)
-            first = repo.search("duthil", "user")
+            first = repo.search("smith", "user")
             repo.invalidate_caches()
-            second = repo.search("duthil", "user")
+            second = repo.search("smith", "user")
             self.assertEqual(first.matches[0].key, second.matches[0].key)
             repo.close()
 
