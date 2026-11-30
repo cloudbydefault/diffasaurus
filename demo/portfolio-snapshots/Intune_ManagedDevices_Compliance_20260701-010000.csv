@@ -1,0 +1,2 @@
+﻿AzureADDeviceId,ManagedDeviceId,DeviceName,SerialNumber,ComplianceState,UserPrincipalName
+demo-device-aad-001,demo-md-001,DEMO-LAPTOP-001,SN-DEMO-001,Compliant,beta.jones@example.com

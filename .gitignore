@@ -11,7 +11,15 @@ config/analysis_cache.tmp
 config/user_dashboards.json*
 config/*.sqlite3*
 reports/*.csv
+reports/**/*.csv
 !reports/.gitkeep
+reports/**/*.json
+reports/**/inventory.csv
+Intune_ConfigurationPolicies_*/
+!demo/**
+*.export.json
+demo/**/entity_index/
+demo/**/*.sqlite3*
 pwsh/*
 !pwsh/.gitkeep
 powershell-environments/

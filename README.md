@@ -1,27 +1,50 @@
 # Diffasaurus
 
+[![Tests](https://github.com/cloudbydefault/diffasaurus/actions/workflows/tests.yml/badge.svg)](https://github.com/cloudbydefault/diffasaurus/actions/workflows/tests.yml)
+
 > Your tenant has a past. Dig it up.
 
-Diffasaurus is a local, cross-platform Microsoft 365 historical investigation
-workbench. It reads dated CSV exports from Entra ID, Intune, Exchange, and
-related admin reports—stored on disk, OneDrive, or SharePoint-synced folders—and
-helps you chart tenant evolution, spot movement, compare snapshots, trace
-entities, and reconstruct what was known at a chosen date. Exploring history is
-read-only; it does not modify your tenant or require a cloud backend.
+Diffasaurus is a **local, read-only Microsoft 365 historical investigation
+workbench** for administrators and engineers who work with **Entra ID, Intune,
+Exchange, and Intune Configuration Policies**. It analyzes **dated CSV
+snapshots** (and policy bundle exports) collected over time—on disk, OneDrive, or
+SharePoint-synced folders—to answer what changed, who existed when, and what was
+known on a chosen date. There is no cloud backend; exploration does not modify
+the tenant.
+
+**Technical stack:** Python 3.11+, PyQt6 desktop UI, derived SQLite entity index,
+PowerShell 7 report collectors (Microsoft Graph / Exchange), PyInstaller
+packaging.
+
+Docs: [CHANGELOG](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·
+[Security](SECURITY.md) · [Demo dataset](docs/demo-dataset.md) ·
+[License (GPL-3.0-only)](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) ·
+[Licensing summary](docs/licensing-assessment.md)
+
+## Try without a tenant
+
+Use the fictional snapshot set in [`demo/portfolio-snapshots/`](demo/portfolio-snapshots/).
+Point the app’s report source at that folder and follow
+[docs/demo-dataset.md](docs/demo-dataset.md) for Recent Changes, Entity History,
+Point-in-Time, and Compare walkthroughs.
 
 ## Current preview
 
-**Diffasaurus 0.2.0 Preview 5** is the current preview release.
+**Diffasaurus 0.2.0 Preview 5** is the current preview release ([CHANGELOG](CHANGELOG.md)).
 
-**macOS (Apple silicon / ARM64):** download the DMG from
-[GitHub Releases](https://github.com/cloudbydefault/diffasaurus/releases).
-Preview builds are ad-hoc signed and not notarized unless built with a Developer
-ID identity.
+| Platform | Availability |
+|----------|----------------|
+| **macOS (Apple silicon)** | Pre-release DMG on [GitHub Releases](https://github.com/cloudbydefault/diffasaurus/releases) |
+| **Windows (x64)** | Portable ZIP built on version tags via GitHub Actions; attach to Releases as needed |
 
-Preview 4 users should install Preview 5 manually. Preview 5 introduces the
-built-in macOS updater; later preview releases can be installed from
-**Diffasaurus → Check for Updates…** once the preview update feed is published
-for your installation.
+Preview builds are **ad-hoc signed** and **not notarized** unless built with a
+Developer ID identity.
+
+**macOS updates:** Preview 5 embeds Sparkle. Preview 4 users install Preview 5
+manually; later previews can update from **Diffasaurus → Check for Updates…**
+after the preview appcast is published to GitHub Pages. Until then, production
+feed checks may return **404**—that is expected and not an application defect
+(see [macOS updater](docs/macos-updater.md)).
 
 ## How Diffasaurus gets its history
 
@@ -57,9 +80,9 @@ For useful long-term history, schedule recurring collection rather than relying
 on one-off exports alone. See [Collection architecture](docs/collection-architecture.md)
 and [Azure Automation collectors](collectors/azure-automation/README.md).
 
-![Diffasaurus Dig site](docs/diffasaurus-dig-site.png)
+![Recent Changes (synthetic demo)](docs/diffasaurus-recent-changes.png)
 
-*Screenshots contain illustrative or anonymized data.*
+*Screenshots use the fictional [`demo/portfolio-snapshots`](demo/portfolio-snapshots) dataset only.*
 
 ### At a glance
 
@@ -84,9 +107,9 @@ and [Azure Automation collectors](collectors/azure-automation/README.md).
 - Did a historical Windows device have a matching Autopilot record?
 - Which CSV snapshot and field supports a value on screen?
 
-![Diffasaurus Recent Changes](docs/diffasaurus-recent-changes.png)
+![Entity History (synthetic demo)](docs/diffasaurus-entity-history.png)
 
-*Recent Changes compares the latest snapshots in a look-back window against an earlier baseline.*
+*Entity History traces a selected identity across snapshots; search uses fictional `@example.com` data.*
 
 ## Core workflows
 
@@ -113,9 +136,9 @@ and export dashboard definitions where supported.
 
 **Run health** — Weekday collection evidence for the last ten business days; a missing CSV means no observed output, not proof about an external scheduler.
 
-![Diffasaurus Run Health](docs/diffasaurus-run-health.png)
+![Point-in-Time (synthetic demo)](docs/diffasaurus-point-in-time.png)
 
-*Run Health tracks weekday collection evidence across report families.*
+*Point-in-Time reconstructs an entity at or before a chosen date from dated CSV evidence.*
 
 **Fossil library** — Searchable list of snapshot files in the active report source.
 
@@ -153,8 +176,12 @@ Update archives are EdDSA-verified before extraction. When an update installs,
 Diffasaurus quits, replaces itself, relaunches, and restores minimal session
 state. Settings, report sources, dashboards, and other data live outside the
 `.app` bundle and remain intact. Managed deployments can disable self-update in
-settings. See [macOS updater](docs/macos-updater.md) for release and feed
-details.
+settings.
+
+**Current limitation:** the production preview feed URL is not yet live on GitHub
+Pages; in-app checks may fail with HTTP 404 until maintainers publish
+`appcast-preview.xml`. See [macOS updater](docs/macos-updater.md) for release and
+feed setup.
 
 ## How it works
 
@@ -231,6 +258,21 @@ but is not a complete safety net—review before pushing.
 Diffasaurus is currently distributed as preview software. Core historical
 investigation workflows are implemented; development continues around
 reliability, report coverage, packaging, and user experience.
+
+## License and distribution
+
+Diffasaurus is **free software** under the [GNU General Public License v3.0
+only](LICENSE) (SPDX: `GPL-3.0-only`). Copyright (C) 2025–2026 cloudbydefault.
+
+Prebuilt **macOS DMG** and **Windows ZIP** previews are combined works that
+include **PyQt6** (GPL-3.0-only; **Qt** libraries in `PyQt6-Qt6` under LGPL-3.0)
+and other components in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+When binaries are downloaded from GitHub Releases, **GPLv3 §6(d)** requires
+**equivalent access** to **complete corresponding source** (not only a public Git
+tree if build inputs are incomplete). Six preview releases were published before
+in-repository license files existed; see **Existing downloadable preview releases**
+in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Test
 

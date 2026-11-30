@@ -1,0 +1,3 @@
+﻿UserId,UserPrincipalName,DisplayName,GroupId,GroupDisplayName
+demo-user-alpha,alpha.smith@example.com,Alpha Smith,demo-group-finance,Finance Readers
+demo-user-beta,beta.jones@example.com,Beta Jones,demo-group-eng,Engineering

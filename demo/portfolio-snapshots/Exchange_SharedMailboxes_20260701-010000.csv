@@ -1,0 +1,2 @@
+﻿DisplayName,PrimarySmtpAddress,Alias,ExternalDirectoryObjectId,HasForwarding,ForwardingSmtpAddress
+Shared Finance,shared.finance@example.com,sharedfinance,demo-mbx-finance,False,
