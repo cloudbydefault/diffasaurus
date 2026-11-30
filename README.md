@@ -80,9 +80,14 @@ For useful long-term history, schedule recurring collection rather than relying
 on one-off exports alone. See [Collection architecture](docs/collection-architecture.md)
 and [Azure Automation collectors](collectors/azure-automation/README.md).
 
-*Application screenshots below use the fictional
-[`demo/portfolio-snapshots`](demo/portfolio-snapshots) dataset only (local
-report source, no tenant connection).*
+![Diffasaurus Dig site](docs/diffasaurus-dig-site.png)
+
+*README screenshots are **authentic Diffasaurus captures** using an **extended
+fictional demonstration** report source (synthetic CSVs, typically hundreds of
+files). That set is **not** the lightweight
+[`demo/portfolio-snapshots`](demo/portfolio-snapshots) pack used in
+[Try without a tenant](#try-without-a-tenant)—use the demo folder for the
+documented seven-file walkthrough.*
 
 ### At a glance
 
@@ -107,15 +112,14 @@ report source, no tenant connection).*
 - Did a historical Windows device have a matching Autopilot record?
 - Which CSV snapshot and field supports a value on screen?
 
-![Entity History (synthetic demo)](docs/diffasaurus-entity-history.png)
+![Diffasaurus Recent Changes](docs/diffasaurus-recent-changes.png)
 
-*Entity History traces a selected identity across snapshots; search uses fictional `@example.com` data.*
+*Recent Changes compares snapshots inside a selected look-back window against an
+earlier baseline in the same fictional demonstration source.*
 
 ## Core workflows
 
 **Recent Changes** — Movement across supported families for 24 hours through 30 days; summary cards and per-family detail, with links into Compare.
-
-![Recent Changes (synthetic demo)](docs/diffasaurus-recent-changes.png)
 
 **Entity History** — Search users, devices, or shared mailboxes by any name
 token—not only the start of the display name. UPNs, SMTP addresses, device
@@ -130,7 +134,9 @@ snapshots and open **View at date** for Point-in-Time.
 
 **Compare snapshots** — Added, removed, changed, and stable rows between two dated exports, with CSV export.
 
-![Compare snapshots (synthetic demo)](docs/diffasaurus-compare-snapshots.png)
+![Compare snapshots](docs/diffasaurus-compare-snapshots.png)
+
+*Compare uses paired dated exports from the same fictional demonstration source.*
 
 **Snapshot explorer** — Open any snapshot as a sortable, searchable table with
 multi-column filters; large files load in the background. **Export view** and
@@ -140,9 +146,10 @@ and export dashboard definitions where supported.
 
 **Run health** — Weekday collection evidence for the last ten business days; a missing CSV means no observed output, not proof about an external scheduler.
 
-![Point-in-Time (synthetic demo)](docs/diffasaurus-point-in-time.png)
+![Diffasaurus Run Health](docs/diffasaurus-run-health.png)
 
-*Point-in-Time reconstructs an entity at or before a chosen date from dated CSV evidence.*
+*Run Health tracks weekday collection evidence across report families in the
+fictional demonstration source.*
 
 **Fossil library** — Searchable list of snapshot files in the active report source.
 
