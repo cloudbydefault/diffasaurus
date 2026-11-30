@@ -134,10 +134,6 @@ snapshots and open **View at date** for Point-in-Time.
 
 **Compare snapshots** — Added, removed, changed, and stable rows between two dated exports, with CSV export.
 
-![Compare snapshots](docs/diffasaurus-compare-snapshots.png)
-
-*Compare uses paired dated exports from the same fictional demonstration source.*
-
 **Snapshot explorer** — Open any snapshot as a sortable, searchable table with
 multi-column filters; large files load in the background. **Export view** and
 **Export selection** write the current filtered table or selected rows to CSV.
